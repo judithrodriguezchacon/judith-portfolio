@@ -1,334 +1,254 @@
-<!-- index.html -->
-<!--
-NOTES TO MYSELF (keep it simple + real):
--This site is already "live" even if some projects are in progress
--Do NOT put big copyrighted figures from papers. I can summarize + cite titles/authors
--Transcript: optional. If I add it, it's just a link (not the main flex)
--Lab name: keep it accurate + not overly detailed if it's not public yet
--->
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Judith Rodriguez | Software + HRI</title>
-    <link rel="stylesheet" href="styles.css" />
-    <meta
-      name="description"
-      content="Judith Rodriguez — CS @ Colorado School of Mines. Software, robotics, and Human–Robot Interaction (HRI)."
-    />
-  </head>
+<head>
+<meta charset="utf-8">
+<title>Judith Rodriguez</title>
+<meta name="claude:search" content="Personal website of a computer science student working on robots, data and software. Visitors read a short introduction, browse projects shown through real plots, scans and screenshots, turn a 3D scan of a car, and find experience and contact details. Minimal off-white lab notebook style with one cobalt accent. Also called a portfolio or resume site.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Judith Rodriguez, computer science senior at Colorado School of Mines working on robots, data and software.">
+<meta property="og:title" content="Judith Rodriguez">
+<meta property="og:description" content="Robots, data and software, mostly where they meet people.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%231d4ed8' d='M0 0h32v32H0z'/%3E%3Cpath d='M19 7v13a4 4 0 0 1-8 0' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to projects</a>
+<header class="wrap bar">
+  <a class="name" href="#top">Judith Rodriguez</a>
+  <nav aria-label="Main"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
 
-  <body>
-    <header class="container" id="top">
-      <!-- top nav -->
-      <nav class="nav">
-        <!-- simple logo -> scroll to top -->
-        <a class="logo" href="#top" aria-label="Home">JR</a>
-
-        <div class="navlinks">
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#experience">Experience</a>
-          <a href="#contact">Contact</a>
+<!-- HOME-->
+<main id="home">
+  <section class="wrap intro" id="top">
+    <div>
+      <h1>Hi! I'm Judith CS Senior @ Mines</h1>
+      <p> I work on robots, data and software, mostly where they meet people. Besides research in HRI, I also tutor for the Math Department at Colorado School of Mines, lead a society for first-generation students, and participate in other professional organizations.</p>
+      <p class="actions"><a class="btn" href="Judith_Rodriguez_Chacon_Resume.pdf">Resume (PDF)</a><a href="https://github.com/judithrodriguezchacon">GitHub</a><a href="https://www.linkedin.com/in/judinitzia/">LinkedIn</a></p>
+    </div>
+        <div class="now">
+      <div class="flip" id="flip">
+        <div class="photo-side">
+          <img src="img/judith.jpeg" alt="Judith smiling, with long dark hair, glasses and a mint green T-shirt">
+          <button type="button">Click me</button>
         </div>
-      </nav>
-
-      <!-- HERO: this is the "first impression" -->
-      <section class="hero launch-hero">
-        <p class="launch-badge">Software + HRI</p>
-
-        <h1 class="launch-title">
-          Hi! I’m <span class="accent">Judith Rodriguez</span>.
-        </h1>
-
-        <p class="launch-subtitle">
-          CS @ Colorado School of Mines (Intelligent Systems & Robotics). In my free time I build software and study how
-          <span class="nowrap">robot facial design</span> + emotional mirroring can support human connection.
-        </p>
-
-        <div class="launch-actions">
-          <a
-            class="button"
-            href="Judith_Rodriguez_Resume_FEB2026_black.pdf"
-            target="_blank"
-            rel="noreferrer"
-            >Resume</a
-          >
-
-          <a
-            class="button secondary"
-            href="https://github.com/judithrodriguezchacon"
-            target="_blank"
-            rel="noreferrer"
-            >GitHub</a
-          >
-
-          <a
-            class="button secondary"
-            href="https://www.linkedin.com/in/judith-rodr%C3%ADguez-1b49bb384/"
-            target="_blank"
-            rel="noreferrer"
-            >LinkedIn</a
-          >
+        <div class="info-side">
+          <dl>
+            <dt>Status</dt><dd>Graduating May 2027, open to full-time roles</dd>
+            <dt>Authorization</dt><dd>U.S. citizen, no sponsorship needed</dd>
+            <dt>Focus</dt><dd>Robotics, HRI, computer vision and ML</dd>
+            <dt>Stack</dt><dd>Python, C/C++, Java, ROS2, Docker</dd>
+            <dt>Languages</dt><dd>English and Spanish (native)</dd>
+          </dl>
+          <button type="button">Flip back</button>
         </div>
+      </div>
+      <p class="place">Golden, CO · May 2027</p>
+      <script>
+        // Click anywhere on the card to flip it. The buttons make it work with a keyboard too.
+        document.getElementById('flip').addEventListener('click', function (e) {
+          if (String(getSelection())) return; // let people copy the text
+          const back = this.classList.toggle('on');
+          const next = this.querySelector(back ? '.info-side button' : '.photo-side button');
+          if (e.target.tagName === 'BUTTON') setTimeout(() => next.focus({ preventScroll: true }), 350);
+        });
+      </script>
+    </div>
 
-        <p class="launch-footnote">
-          Want to connect? Email me at
-          <a href="mailto:judith_rodriguezchacon@mines.edu">judith_rodriguezchacon@mines.edu</a>.
-        </p>
+  </section>
 
+  <section class="wrap" id="work">
+    <h2>Projects</h2>
 
-      </section>
-    </header>
+    <article class="entry">
+      <a class="fig" href="#stratom" tabindex="-1" aria-hidden="true"><img src="img/car-scan.png" alt=""></a>
+      <div>
+        <time>Summer 2026</time>
+        <h3><a href="#stratom">3D reconstruction from a stereo camera</a></h3>
+        <p>Walk around a car with a depth camera and get a 3D model back. A team project with Stratom Inc.</p>
+        <ul class="tags"><li>ROS2</li><li>Python</li><li>Docker</li><li>Open3D</li></ul>
+      </div>
+    </article>
 
-    <main class="container">
-      <!-- ABOUT: this is where "essence" comes through -->
-      <section id="about" class="section">
-        <h2>About</h2>
+    <article class="entry">
+      <a class="fig" href="#sensing" tabindex="-1" aria-hidden="true"><img class="plot" src="img/emotion-signals.png" alt=""></a>
+      <div>
+        <time>Fall 2026</time>
+        <h3><a href="#sensing">Reading eight emotions from body signals</a></h3>
+        <p>A 2001 study, rebuilt in open Python with a classmate and tested on days the model had never seen.</p>
+        <ul class="tags"><li>Python</li><li>scikit-learn</li><li>XGBoost</li><li>SciPy</li></ul>
+      </div>
+    </article>
 
-        <div class="card"> 
-          <p class="about-lead">
-            <!-- My ELEVATOR speech -->
-            I’m a Computer Science junior studying at Colorado School of Mines, my track is on <strong>intelligent systems, robotics, and HRI</strong>.
-            I'm amazed by how technology has grown over the years, and how we can include technology in day-to-day life to optimize many tasks, 
-            reducing the amount of time one spends on them, in order to explore different areas.
-            
-          </p>
+    <article class="entry">
+      <a class="fig" href="#mirrorlab" tabindex="-1" aria-hidden="true"><svg class="flow" viewBox="0 0 560 250"><use href="#flow"/></svg></a>
+      <div>
+        <time>Dec 2025 to now</time>
+        <h3><a href="#mirrorlab">Robots that respond to how you feel</a></h3>
+        <p>Research on a robot that reads heart rate and skin conductance while it interacts with someone.</p>
+        <ul class="tags"><li>EmotiBit</li><li>HRI</li><li>Prototyping</li></ul>
+      </div>
+    </article>
 
-          <div class="about-grid">
-              <div>
-              <p class="about-title">What I currently spend my time on</p>
-              <ul>
-                <li>Desiging GLB faces used by interatcive robots</li>
-                <li>Writing HRI research notes and turning reading into testable design ideas</li>
-                <li>Packaging coursework projects into clean repos (docs + tests)</li>
-                <li>Building this portfolio so it feels like me (not generic)</li>
-                <li>Supporting students with tutoring</li>
-                <li>Organizing events tailored to first-generation students </li>
-              </ul>
-            </div>
-          </div>
+    <article class="entry">
+      <a class="fig three" href="#smartpot" tabindex="-1" aria-hidden="true"><img src="img/pot-widgets.png" alt=""><img src="img/pot-plants.png" alt=""><img src="img/pot-pot.png" alt=""></a>
+      <div>
+        <time>Spring 2025</time>
+        <h3><a href="#smartpot">An app for a pot that waters itself</a></h3>
+        <p>Screens and user flow that let you check on a plant in one glance.</p>
+        <ul class="tags"><li>UI design</li><li>User flow</li></ul>
+      </div>
+    </article>
 
-            <div>
-              <p class="about-title">Areas I'm exploring</p>
-              <ul>
-                <li>Clean software that feels thoughtful (tools, prototypes, experiments)</li>
-                <li>Robot expression systems (faces, parameters, mapping emotion → motion)</li>
-                <li>Interfaces that make complex data feel simple</li>
-                <li>Personal Website to storage the product of my hobbies (baking recipes + pictures + poems)</li>
-              </ul>
-            </div>
+    <h3 class="small">Also</h3>
+    <ul class="log">
+      <li><time>Spring 2026</time><div><strong>AI Pacman</strong><p>Supervised, unsupervised and reinforcement learning applied to the game.</p></div><ul class="tags"><li>AI</li><li>ML</li></ul></li>
+      <li><time>Spring 2026</time><div><strong>Clue</strong><p>The full board game, built with a team using Agile and Scrum. <a href="https://github.com/judithrodriguezchacon/Harl_Rodriguez_LO13A">Early board code</a></p></div><ul class="tags"><li>Java</li><li>JUnit</li></ul></li>
+      <li><time>Apr 2026</time><div><strong>Enclose the Horse</strong><p>Genetic algorithms and simulated annealing that fence in a horse with as little as possible.</p></div><ul class="tags"><li>Algorithms</li></ul></li>
+      <li><time>Spring 2025</time><div><strong>File search tool</strong><p>Parses and filters files from the Linux command line.</p></div><ul class="tags"><li>Bash</li><li>Linux</li></ul></li>
+      <li><time>2021 to 2022</time><div><strong>Movie rental web app</strong><p>A simulated rental shop with customer and inventory databases.</p></div><ul class="tags"><li>PHP</li><li>SQL</li><li>HTML</li></ul></li>
+      <li><time>2021</time><div><strong>Greenhouse watering system</strong><p>Sensors that decide when plants need water.</p></div><ul class="tags"><li>Arduino</li></ul></li>
+    </ul>
+  </section>
 
+  <section class="wrap" id="experience">
+    <h2>Experience</h2>
+    <ul class="log">
+      <li><time>Dec 2025 to now</time><div><strong>Human-robot interaction researcher, MIRRORLab</strong><p>Prototyping with physiological sensors. A late-breaking report for the ACM/IEEE HRI conference is under review.</p></div></li>
+      <li><time>Jan 2026 to now</time><div><strong>Math tutor, Colorado School of Mines</strong><p>Helping students from many majors through calculus, differential equations and linear algebra.</p></div></li>
+      <li><time>May 2026 to now</time><div><strong>President, Tri-Alpha First-Generation Honor Society</strong><p>Events and study socials for first-generation students. Vice president the year before.</p></div></li>
+      <li><time>2023 to now</time><div><strong>Independent computer science tutor</strong><p>C, C++ and Python with more than 25 students.</p></div></li>
+      <li><time>2022 to 2024</time><div><strong>Sales representative, Talk4less</strong><p>Helped customers with mobile service and technical problems.</p></div></li>
+    </ul>
+  </section>
 
+  <section class="wrap" id="about">
+    <h2>About</h2>
+    <div class="pair">
+      <div class="prose">
+        <p>I grew up in Chihuahua, Mexico, and earned a programming certificate in high school. After moving to Colorado I learned English at Aims Community College while finishing my transfer credits, then came to Mines.</p>
+        <p>I'm a first-generation student, and I work in both Spanish and English. Outside of class I bake, take pictures and write poems.</p>
+        <p>I'm also CBBR Chair of Tau Beta Pi, a C-MAPP Scholar, and a member of SWE, SWiM and SHPE.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Languages</dt><dd><ul class="tags"><li>Python</li><li>C</li><li>C++</li><li>Java</li><li>SQL</li><li>Bash</li><li>VBA</li><li>HTML</li><li>CSS</li><li>RISC-V</li></ul></dd></div>
+        <div><dt>Tools</dt><dd><ul class="tags"><li>ROS2</li><li>Docker</li><li>Git</li><li>Linux</li><li>NumPy</li><li>Pandas</li><li>scikit-learn</li><li>Open3D</li><li>Arduino</li><li>LaTeX</li></ul></dd></div>
+        <div><dt>Coursework</dt><dd>Computer vision, machine learning, AI, data science, algorithms, software engineering, probability, linear algebra, feedback control. Deep learning in spring 2027.</dd></div>
+        <div><dt>Education</dt><dd>BS Computer Science, Colorado School of Mines, expected May 2027<br>Associate of Science coursework, Aims Community College</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
 
-          <!-- optional: quick identity line -->
-          <p class="muted small">
-            <p></p>
-            Based in Colorado. Open to internships and research collaborations.
-          </p>
-        </div>
-      </section>
+<!-- ============ CASE STUDIES ============ -->
+<article class="case wrap" id="stratom">
+  <a class="back" href="#work">Projects</a>
+  <header><time>Summer 2026</time><h1>3D reconstruction from a stereo camera</h1>
+    <p class="lead">For my Advanced Software Engineering course, our team worked with Stratom Inc in Louisville, Colorado. We used an OAK-D Pro camera to rebuild real objects as 3D meshes, and tried two ways of doing it.</p>
+    <ul class="tags"><li>ROS2 Jazzy</li><li>Python</li><li>Docker</li><li>Open3D</li><li>RTAB-Map</li><li>Industrial Reconstruction</li></ul></header>
+  <figure class="wide"><canvas id="car" role="img" aria-label="A 3D point cloud of a red car on a road. Drag or use the arrow keys to turn it." tabindex="0"></canvas>
+    <figcaption>A car our team scanned in June 2026, shown as 48,000 colored points. Drag to turn it.</figcaption></figure>
+  <div class="pair">
+    <section><h2>My part</h2>
+      <p>The team split the two methods. I worked mainly on Industrial Reconstruction.</p>
+      <ul class="dash">
+        <li>Wrote the launch file that connects the camera, starts the reconstruction and records the point cloud for comparison.</li>
+        <li>Tuned the settings to get a less spiky mesh without losing detail, and synchronized the color and depth cameras.</li>
+        <li>Kept the Docker setup working, including a version conflict between NumPy and Open3D.</li>
+        <li>Wrote the guide that takes a new user from a fresh clone to a saved mesh.</li>
+        <li>Post-processed meshes with computer vision techniques to improve their quality.</li>
+      </ul>
+      <p class="actions"><a class="btn" href="https://github.com/judithrodriguezchacon/Mesh_Reconstruction/tree/testIndustrial_reconstruction">View the code</a></p></section>
+    <section><h2>Why distance matters</h2>
+      <p>A stereo camera compares two images, so its depth error grows with the square of the distance. Our launch settings dropped everything past 2 meters.</p>
+      <figure><svg id="depth" viewBox="0 0 520 300" role="img" aria-label="Chart: depth error per pixel rises from under 1 centimeter at half a meter to about 38 centimeters at 5 meters."></svg>
+        <figcaption>Depth error if the match is off by one pixel. Calculated for cameras 7.5 cm apart with a 72° view, 1280 pixels wide, similar to the OAK-D Pro.</figcaption></figure></section>
+  </div>
+  <a class="next" href="#sensing">Next: Reading eight emotions from body signals</a>
+</article>
 
-      <!-- PROJECTS -->
-      <section id="projects" class="section">
-        <h2>Projects</h2>
+<article class="case wrap" id="sensing">
+  <a class="back" href="#work">Projects</a>
+  <header><time>Fall 2026</time><h1>Reading eight emotions from body signals</h1>
+    <p class="lead">In 2001, Rosalind Picard's team at MIT showed that a computer could recognize emotions from the body. For my Data Science course, a classmate and I rebuilt their method in open Python, then tried newer models on it.</p>
+    <ul class="tags"><li>Python</li><li>Pandas</li><li>SciPy</li><li>scikit-learn</li><li>XGBoost</li></ul></header>
+  <figure class="wide"><img class="plot" src="img/emotion-signals.png" alt="Five stacked line charts for one day: jaw muscle activity, blood volume pulse, heart rate, skin conductance and respiration, divided into eight emotions. Muscle activity and skin conductance rise during anger and romantic love.">
+    <figcaption>One day of recordings. From top to bottom: jaw muscle, blood volume pulse, heart rate, skin conductance and breathing.</figcaption></figure>
+  <div class="pair">
+    <section><h2>What we did</h2>
+      <ul class="dash">
+        <li>Aligned five signals over 19 days and cut them into 152 labeled segments.</li>
+        <li>Turned each segment into 40 features, with heart rate estimated from the pulse signal.</li>
+        <li>Rebuilt the paper's feature search and Fisher projection.</li>
+        <li>Compared the paper's style of classifier with an SVM, XGBoost and regularized versions.</li>
+      </ul>
+      <p class="actions"><a class="btn" href="https://github.com/judithrodriguezchacon/picard-affective-computing-ML">View the notebook</a></p></section>
+    <figure><img class="plot" src="img/emotion-projection.png" alt="Scatter plot of all segments after the Fisher projection. Anger forms a clear group, while platonic love, romantic love and joy overlap." loading="lazy">
+      <figcaption>All segments after the Fisher projection. Anger stands apart. Joy and the two kinds of love overlap.</figcaption></figure>
+  </div>
+  <div class="pair">
+    <section><h2>Testing on an unseen day</h2>
+      <p>The same features could also tell us which day a segment came from, 64.5% of the time. Bodies change from day to day, so we held out one whole day at a time.</p>
+      <div id="models" class="bars"></div>
+      <h2 class="gap">What it can't tell us</h2>
+      <p>All the data comes from one actress, so this doesn't show that the model works for anyone else. We also chose features using every day, which can make these scores look better than they would on truly new data.</p></section>
+    <figure><div id="matrix" class="matrix" role="img" aria-label="Confusion matrix of the SVM. Anger was right 17 of 19 times and joy 11 of 19 times."></div>
+      <figcaption>What the SVM guessed (columns) for each true emotion (rows), out of 19 segments each.</figcaption></figure>
+  </div>
+  <a class="next" href="#mirrorlab">Next: Robots that respond to how you feel</a>
+</article>
 
-        <div class="grid">
-          <!-- HRI research project -->
-          <article class="card">
-            <h3>Robot Facial Expressions + Emotional Mirroring (HRI Research)</h3>
+<article class="case wrap" id="mirrorlab">
+  <a class="back" href="#work">Projects</a>
+  <header><time>Dec 2025 to now</time><h1>Robots that respond to how you feel</h1>
+    <p class="lead">Undergraduate research at MIRRORLab, Colorado School of Mines. A late-breaking report for the ACM/IEEE HRI conference is under review, so I keep the details here short.</p>
+    <ul class="tags"><li>HRI</li><li>EmotiBit</li><li>Physiological sensing</li></ul></header>
+  <div class="pair">
+    <figure><svg class="flow" viewBox="0 0 560 250" role="img" aria-label="Diagram: a person wears an EmotiBit sensor. Heart rate and skin conductance are processed in real time, and the robot responds to the person."><use href="#flow"/></svg>
+      <figcaption>The loop, from person to robot and back.</figcaption></figure>
+    <section><h2>What I do</h2>
+      <ul class="dash">
+        <li>Designed and prototyped an end-to-end robotic system that processes body signals in real time.</li>
+        <li>Work with sensors for heart rate and skin conductance.</li>
+        <li>Study how a robot's face and emotional mirroring can support people in opening up.</li>
+        <li>Turn research papers into design ideas we can test.</li>
+      </ul></section>
+  </div>
+  <a class="next" href="#smartpot">Next: An app for a pot that waters itself</a>
+</article>
 
-            <p>
-              Literature-driven design work for expressive robotic faces. I turn papers and reference diagrams into
-              controllable design parameters, then document what to test next (and why).
-            </p>
+<article class="case wrap" id="smartpot">
+  <a class="back" href="#work">Projects</a>
+  <header><time>Spring 2025</time><h1>An app for a pot that waters itself</h1>
+    <p class="lead">I designed the logic flow and screens for an automated indoor pot, so that checking on a plant takes one glance.</p>
+    <ul class="tags"><li>UI design</li><li>User flow</li></ul></header>
+  <ul class="phones">
+    <li><img src="img/pot-notifications.png" alt="Lock screen with two notifications: a plant is being watered, and a tank needs filling." loading="lazy"><h3>It tells you first</h3><p>Alerts when a plant is being watered or the tank needs a refill.</p></li>
+    <li><img src="img/pot-widgets.png" alt="Home screen widgets with a plant fact, pot levels and one plant's status." loading="lazy"><h3>No need to open it</h3><p>Widgets show water, filter, battery and the next watering.</p></li>
+    <li><img src="img/pot-plants.png" alt="A list of three plants with moisture levels and hours until watering." loading="lazy"><h3>Every plant in one list</h3><p>Moisture level and time to the next cycle, side by side.</p></li>
+    <li><img src="img/pot-pot.png" alt="A drawing of the pot's water level, with filter condition and battery life." loading="lazy"><h3>The pot at a glance</h3><p>The drawing fills to match the tank.</p></li>
+    <li><img src="img/pot-settings.png" alt="Settings for notifications, plants, pots, history and battery." loading="lazy"><h3>Details out of the way</h3><p>Alerts, watering amounts and history live in settings.</p></li>
+  </ul>
+  <a class="next" href="#stratom">Next: 3D reconstruction from a stereo camera</a>
+</article>
 
-            <div class="tags">
-              <span>HRI</span><span>Research</span><span>Facial Design</span><span>Emotion</span>
-            </div>
+<footer class="wrap" id="contact">
+  <h2>Contact</h2>
+  <p><a class="mail" href="mailto:judith_rodriguezchacon@mines.edu">judith_rodriguezchacon<wbr>@mines.edu</a></p>
+  <p class="actions"><a href="Judith_Rodriguez_Chacon_Resume.pdf">Resume (PDF)</a><a href="https://github.com/judithrodriguezchacon">GitHub</a><a href="https://www.linkedin.com/in/judinitzia/">LinkedIn</a></p>
+  <p class="credit">This website was built with help from <a href="https://claude.ai">Claude AI</a>.</p>
+</footer>
 
-            <div class="links">
-              <a
-                href="https://docs.google.com/document/d/1dg6UfOkLV4hZcy-M__uX1fjmMAhjZQ8BGlQsAaACL4A/edit?tab=t.0"
-                target="_blank"
-                rel="noreferrer"
-                >Write-up</a
-              >
-            </div>
-
-            <!-- tiny note: keep it legal -->
-            <p class="muted small">
-              Note: summaries are my own words (no copied figures/text).
-            </p>
-          </article>
-
-          <!-- UI project -->
-          <article class="card">
-            <h3>Indoor Smart Pot — App UI Layout + User Flow</h3>
-
-            <p>
-              Designed a mobile UI for monitoring soil moisture, scheduling watering, and checking plant status quickly.
-              Focused on clean flow, readable info, and low-friction actions.
-            </p>
-
-            <div class="tags">
-              <span>UI/UX</span><span>Prototyping</span><span>User Flow</span><span>Product</span>
-            </div>
-
-            <div class="links">
-              <a href="Automated Watering System UI.pdf" target="_blank" rel="noreferrer">Write-up</a>
-              <a href="AWSUI_images.pdf" target="_blank" rel="noreferrer">Images</a>
-            </div>
-          </article>
-
-          <!-- coding project placeholder but professional -->
-          <article class="card">
-            <h3>Graph Search + State Modeling (Coursework → Repo)</h3>
-
-            <p>
-              Search + optimization implementations where state design matters (not just “run Dijkstra and pray”).
-              I’m packaging this into a clean repo with test cases and a short technical write-up.
-            </p>
-
-            <div class="tags">
-              <span>Python</span><span>Algorithms</span><span>Search</span><span>Systems Thinking</span>
-            </div>
-
-            <div class="links">
-              <a href="https://github.com/judithrodriguezchacon/Draw-Play.git" target="_blank" rel="noreferrer">Code</a>
-            </div>
-
-            <p class="muted small">
-              (In progress) — I’m shipping the write-up + tests next.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <!-- EXPERIENCE -->
-      <section id="experience" class="section">
-        <h2>Experience</h2>
-
-        <!-- keep these cards consistent and clean -->
-        <div class="stack">
-          <div class="card">
-            <h3>Human–Robot Interaction Researcher • MIRRORLab</h3>
-            <p class="muted">Colorado School of Mines • (December 2025 – Present)</p>
-            <ul>
-              <li>Research focus: robot facial design + emotional mirroring to support self-disclosure.</li>
-              <li>Convert reading into actionable constraints, experiments, and design notes for iteration.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Math Tutor • Colorado School of Mines</h3>
-            <p class="muted">Golden, CO • (January 2026 – Present)</p>
-            <ul>
-              <li>Support students through structured problem-solving and clear explanations.</li>
-              <li>Design practice sets around recurring misconceptions to improve outcomes.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>CS Tutor • Independent</h3>
-            <p class="muted">Golden, CO • (August 2023 – Present)</p>
-            <ul>
-              <li>Tutored 25+ students in C, C++, and Python with an emphasis on debugging habits + fundamentals.</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3>Sales Representative • Talk4less</h3>
-            <p class="muted">Greeley, CO • (October 2022 – June 2024)</p>
-            <ul>
-              <li>Assisted customers with mobile services and technical troubleshooting to improve satisfaction.</li>
-              <li>Exceeded sales targets by ~25–35% above goal (typical weeks).</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-
-          <!-- LEADERSHIP -->
-      <section id="leadership" class="section">
-        <h2>Leadership & Campus Involvement</h2>
-
-        <!-- keep these cards consistent and clean -->
-        <div class="stack">
-          <div class="card">
-            <h3>Alpha-Alpha-Alpha • Vice President</h3>
-            <p class="muted">Colorado School of Mines • (August 2025 – Present)</p>
-            <p>Tri-Alpha is a national honor society that recognizes the academic excellence of First Generation Students</p>
-            <ul>
-              <li>Organize events tailored to First-Gen students</li>
-              <li>Conduct study social where students have a place to study while building a community and quick access to tutoring</li>
-            </ul>
-          </div>
-
-          <div class="card">
-            <h3> Tau Beta Pi • Memeber </h3>
-            <p class="muted">Golden, CO • (January 2025 – Present)</p>
-            <p>Tau Beta Pi is an honor society that seeks to recognize the excellence of Engineering in different discipline</p>
-          </div>
-
-          <div class="card">
-            <h3> SWE • Memeber </h3>
-            <p class="muted">Golden, CO • (August 2024 – Present)</p>
-          </div>
-
-
-          <div class="card">
-            <h3>Dean's List • Colorado School of Mines</h3>
-            <p class="muted">Golden, CO • (August 2024 – Present)</p>
-          </div>
-          <div class="card">
-            <h3>Dean's List • Aims CC </h3>
-            <p class="muted">Greeley, CO • (August 2022 – August 2024)</p>
-          </div>
-          <div class="card">
-            <h3>CMapp Scholar • Colorado School of Mines </h3>
-            <p class="muted">Golden, CO • (August 2025 – Present)</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- CONTACT -->
-      <section id="contact" class="section">
-        <h2>Contact</h2>
-
-        <div class="card">
-          <p>If you want to chat about internships, HRI, or projects:</p>
-
-          <p class="contact">
-            <a href="mailto:judith_rodriguezchacon@mines.edu">judith_rodriguezchacon@mines.edu</a>
-            <span class="dot">•</span>
-            <a
-              href="https://www.linkedin.com/in/judith-rodr%C3%ADguez-1b49bb384/"
-              target="_blank"
-              rel="noreferrer"
-              >LinkedIn</a
-            >
-            <span class="dot">•</span>
-            <a href="https://github.com/judithrodriguezchacon" target="_blank" rel="noreferrer">GitHub</a>
-          </p>
-
-          <!-- little human touch -->
-          <p class="muted small">
-            I’m especially interested in roles that mix software + people-centered robotics.
-          </p>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <p>© <span id="year"></span> Judith Rodriguez</p>
-      </footer>
-    </main>
-
-    <script>
-      //tiny JS only for the year (keep it clean)
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
-  </body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="flow" fill="none" stroke="currentColor" stroke-width="1.6" font-family="Inter,Arial,sans-serif" font-size="17">
+  <circle cx="75" cy="66" r="20"/><path d="M37 134c0-52 76-52 76 0M100 112h20v14h-20z"/>
+  <path d="M130 100h70M192 94l8 6-8 6M352 100h72M416 94l8 6-8 6"/>
+  <path d="M204 56h144v88H204zM216 84h18l7-16 10 34 8-26 5 8h72M216 122c24 0 26-16 44-16s16 12 34 10 20-12 42-10"/>
+  <path d="M438 48h72v46h-72zM474 48V34M456 66v10M492 66v10M446 134v-28h56v28"/><circle cx="474" cy="30" r="4"/>
+  <path d="M474 174v34H75v-34M69 182l6-8 6 8" stroke-dasharray="5 5"/>
+  <g fill="currentColor" stroke="none" text-anchor="middle"><text x="75" y="162">Person</text><text x="276" y="170">Signals</text><text x="474" y="162">Robot</text><text x="276" y="234">Response</text></g>
+</g></defs></svg>
+<script src="app.js"></script>
+</body>
 </html>
